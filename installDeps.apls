@@ -1,0 +1,8 @@
+#!/usr/bin/dyalogscript DYALOG_INITSESSION=1
+{}⎕SE.UCMD 'Tatin.Version' ⍝ make sure Tatin is loaded into ⎕SE
+LoadDeps←{
+    installed←1∊⊃1 ⎕NINFO⍠1⊢⍵,'/*'
+    _←{⎕SE.Tatin.ReInstallDependencies ⍵}⍣(~installed)⊢⍵
+    ⎕SE.Tatin.LoadDependencies ⍵ #
+}
+{}LoadDeps '../deps'
